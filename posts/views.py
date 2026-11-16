@@ -1,36 +1,29 @@
-from django.shortcuts import render,redirect,get_object_or_404
-from .models import Post
-from users.models import Profile
-
-from .models import Post
+from likes.models import Like
 from .serializers import PostSerializer
 from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from .models import Post
 
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
+    permission_classes = [IsAuthenticated]
 
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
 
-#def user_post_view(request,profile_id):
-   # "Выводит конкретный профиль"
-   # profile = get_object_or_404(Profile, id=profile_id)
-    #posts = Post.objects.filter(author=profile.user)
-    #return render(request, 'users/profile.html',
-     #             {'profile': profile
-      #                , 'posts': posts})
+    @action(detail=True, methods=['post'])
+    def toggle_like(self, request, pk=None):
+        post = self.get_object()
+        like, created = Like.objects.get_or_create(author=request.user, post=post)
 
-# def edit_post(request, post_id):
-    #"Редактирование Поста"
-    #post = Post.objects.get(id=post_id)
+        if created:
+            return Response({"status": "liked"}, status=status.HTTP_201_CREATED)
 
-    #if request.method == 'POST':
-     #   form = PostForm(request.POST,instance=post)
-      #  if form.is_valid():
-       #     form.save()
-        #    return redirect('users:profile', profile_id=post.author.profile.id)
-   # else:
-    #    form = PostForm(instance=post)
-   # return render(request,'users/edit_post.html',{'form':form})
-
+        like.delete()
+        return Response({"status": "unliked"}, status=status.HTTP_200_OK)
 

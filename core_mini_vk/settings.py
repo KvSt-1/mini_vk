@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'posts',
     'rest_framework',
     'comments',
+    'likes',
     # Приложения django по умолчанию
     'django.contrib.admin',
     'django.contrib.auth',
