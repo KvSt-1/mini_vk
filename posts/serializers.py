@@ -10,3 +10,4 @@ class PostSerializer(serializers.ModelSerializer):
             'text',
             'created_at',
         ]
+        read_only_fields = ['author']
