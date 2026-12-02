@@ -11,3 +11,4 @@ class CommentSerializer(serializers.ModelSerializer):
             'created_at',
             'post',
         ]
+        read_only_fields = ['author']
