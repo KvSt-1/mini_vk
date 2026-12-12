@@ -14,7 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from users.views import ProfileViewSet
+from users.views import ProfileViewSet,RegisterView
 from posts.views import PostViewSet
 from comments.views import CommentViewSet
 from likes.views import LikeViewSet
@@ -29,5 +29,6 @@ router.register(r'likes', LikeViewSet)
 
 urlpatterns = [
     path("api/", include(router.urls)),
-    path("api-auth/",include("rest_framework.urls"))
+    path("api-auth/",include("rest_framework.urls")),
+    path('api/register/',RegisterView.as_view())
 ]
