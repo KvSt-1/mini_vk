@@ -6,13 +6,14 @@ from django.contrib.auth.models import User
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
-        fields = (
+        fields = [
             'id',
             'user',
             'birth_date',
             'city',
             'bio',
-        )
+        ]
+        read_only_fields = ['user']
 
 
 class CreateUserSerializer(serializers.ModelSerializer):

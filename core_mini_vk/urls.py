@@ -20,6 +20,7 @@ from comments.views import CommentViewSet
 from likes.views import LikeViewSet
 from django.urls import path, include
 from rest_framework import routers
+from django.contrib import admin
 
 router= routers.DefaultRouter()
 router.register(r'profiles', ProfileViewSet)
@@ -28,6 +29,7 @@ router.register(r'comments', CommentViewSet)
 router.register(r'likes', LikeViewSet)
 
 urlpatterns = [
+    path('admin/', admin.site.urls),
     path("api/", include(router.urls)),
     path("api-auth/",include("rest_framework.urls")),
     path('api/register/',RegisterView.as_view())
